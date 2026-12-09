@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eDIT</title>
+</head>
+<body>
+    {% extends 'base.html' %}
+
+    {% block content %}
+    <h1>Userni o'zgartirish</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="name" value="{{ user.name }}">
+        <input type="text" name="surname" value="{{ user.surname }}">
+        <input type="number" name="age" value="{{ user.age }}">
+        <button type="submit">Saqlash</button>
+    </form>
+
+    <a href="{% url 'details' user.id %}">Orqaga</a>
+    {% endblock %}
+
+</body>
+</html>

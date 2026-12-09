@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users</title>
+</head>
+<body>
+    {% extends 'base.html' %}
+
+    {% block content %}
+    <h1>Userlar</h1>
+
+    <form method="get">
+        <input type="text" name="q" placeholder="Ism">
+        <button type="submit">Qidirish</button>
+    </form>
+
+    <a href="{% url 'add_user' %}">Yangi user qo'shish</a>
+
+    {% for user in users %}
+    <h2><a href="{% url 'details' user.id %}">{{ user.name }} {{ user.surname }}</a> ({{ user.age }})</h2>
+    {% endfor %}
+    {% endblock %}
+
+</body>
+</html>
