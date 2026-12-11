@@ -18,7 +18,7 @@
 
 <form method="post" action="{% url 'add_phone' user.id %}">
     {% csrf_token %}
-    <input type="text" name="number" placeholder="Raqam">
+    <input type="text" name="number" placeholder="Raqam" required>
     <button type="submit">Qo'shish</button>
 </form>
 

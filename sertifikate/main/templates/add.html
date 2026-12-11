@@ -13,9 +13,9 @@
 
 <form method="post">
     {% csrf_token %}
-    <input type="text" name="name" placeholder="Ism">
-    <input type="text" name="surname" placeholder="Familiya">
-    <input type="number" name="age" placeholder="Yosh">
+    <input type="text" name="name" placeholder="Ism" required>
+    <input type="text" name="surname" placeholder="Familiya" required>
+    <input type="number" name="age" placeholder="Yosh" required>
     <button type="submit">Saqlash</button>
 </form>
 
