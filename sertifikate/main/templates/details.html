@@ -1,12 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>details</title>
-</head>
-<body>
-    {% extends 'base.html' %}
+{% extends 'base.html' %}
 
 {% block content %}
 <h1>{{ user.name }} {{ user.surname }}</h1>
@@ -17,14 +9,14 @@
 
 <h2>Telefon raqamlar</h2>
 {% for phone in phones %}
-<form method="post" action="">
+<form method="post" action="{% url 'delete_phone' phone.id %}">
     {% csrf_token %}
     {{ phone.number }}
     <button type="submit">O'chirish</button>
 </form>
 {% endfor %}
 
-<form method="post" action="">
+<form method="post" action="{% url 'add_phone' user.id %}">
     {% csrf_token %}
     <input type="text" name="number" placeholder="Raqam">
     <button type="submit">Qo'shish</button>
@@ -32,6 +24,3 @@
 
 <a href="{% url 'home' %}">Orqaga</a>
 {% endblock %}
-
-</body>
-</html>
